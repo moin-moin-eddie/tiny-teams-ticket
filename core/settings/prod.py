@@ -2,6 +2,8 @@ from huey import SqliteHuey
 
 from core.settings.common import *
 
+import os
+
 DEBUG = False
 PROD = True if not DEBUG else False
 
@@ -19,3 +21,11 @@ DATABASES = {
 }
 
 HUEY = SqliteHuey(name='huey.db')
+
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+_server = os.getenv('SERVER', 'ticket.tachozon.com').strip()
+CSRF_TRUSTED_ORIGINS = [f"https://{_server}"]
+
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', _server]
